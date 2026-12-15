@@ -1,13 +1,11 @@
-# skills
+# skills (archived)
 
-Claude Code entry points for the canonical skills in the [agent](https://github.com/ArkhipovSerhii/agent) repository. Each `<name>/SKILL.md` repeats the skill's `name` and `description` (so Claude Code can discover it) and tells Claude to read `.agents/skills/<name>/SKILL.md`.
+This repository moved into [agent](https://github.com/ArkhipovSerhii/agent). The Claude Code skill wrappers now live in [`agent/.claude/skills`](https://github.com/ArkhipovSerhii/agent/tree/main/.claude/skills), next to the canonical skills they point to.
 
-## Use in a project
+In a project, link `.claude/skills` to the agent repository's wrappers instead of cloning this repository:
 
-```text
-<project>/.agents/        ← clone of agent
-<project>/.claude/skills/ ← clone of this repository
-<project>/.eval/          ← clone of eval (optional, for skill maintenance)
+```powershell
+New-Item -ItemType Junction -Path .claude\skills -Target .agents\.claude\skills
 ```
 
-Edit skill content in the agent repository only. Update a wrapper here when a skill is added, renamed, or its description changes.
+This repository is archived and read-only.
